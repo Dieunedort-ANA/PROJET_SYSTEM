@@ -1,39 +1,49 @@
 import os, sys
-fichier=sys.argv[1]
-if len(sys.argv)>2:
-        pas=int(sys.argv[2])
-else:
-        pas=10
-longueur=[]
-intensite=[]
-with open(fichier,"r") as fd:
-        for ligne in fd:
-                ligne=ligne.strip()
-                if ligne == "" or ligne.startswith("#") or lign>
-                        continue
-                else:
-                        ligne=ligne.split()
-                        longueur.append(float(ligne[0]))
-                        intensite.append(float(ligne[1]))
-spectre = {}
-minClef=int((min(longueur)//pas)*pas)
-maxClef=int((max(longueur)//pas)*pas)+pas
-for clef in range(minClef, maxClef, pas):
-        spectre[clef]=[]
-        for i in range(len(longueur)):
-                if longueur[i]>=clef and longueur[i]<(clef+pas):
-                        spectre[clef].append(intensite[i])
-        spectre[clef].sort()
-for clef in spectre:
-        if len(spectre[clef]) > 0:
-                NbDonnees=len(spectre[clef])
-                minimum=(min(spectre[clef]))
-                moyenne=sum(spectre[clef])/len(spectre[clef])
-                maximum=(max(spectre[clef]))
-                print("Les valeurs dans la fenêtre ",clef, ":",>
-                print("Nombre de données : ",NbDonnees)
-                print("Minimum = ",minimum)
-                print("Moyenne : ",moyenne)
-                print("Maximum = ",maximum,"\n")
+#definir la fonction à appeler dans recherche_plot
+def lecture(fichier, pas):
+        #creation des listes
+        longueur=[]
+        intensite=[]
+        with open(fichier,"r") as fd:
+                for ligne in fd:
+                        ligne=ligne.strip()
+                        #ignorer l'en tete
+                        if ligne == "" or ligne.startswith("#") or ligne.startswith(">"):
+                                continue
+                        #ajouter les valeurs aux listes
+                        else:
+                                ligne=ligne.split()
+                                longueur.append(float(ligne[0]))
+                                intensite.append(float(ligne[1]))
+        #creation du dictionnaire
+        spectre = {}
+        #creation des clefs
+        for clef in range(int((min(longueur)//pas)*pas), int((max(longueur)//pas)*pas)+pas, pas):
+                spectre[clef]=[]
+                #ajouter les intensités
+                for i in range(len(longueur)):
+                        if longueur[i] >= clef and longueur[i]<(clef+pas):
+                                spectre[clef].append(intensite[i])
+                spectre[clef].sort()
+        #renvoyer les données
+        return longueur, intensite, spectre
+##################################################################################################
+#partie executable qu'en terminal
+if __name__ == "__main__":
+        fichier=sys.argv[1]
+        if len(sys.argv)>2:
+                pas=int(sys.argv[2])
         else:
-                print("La fenêtre est vide")
+                pas=10
+        #appel de la fonction lecture
+        longueur, intensite, spectre = lecture(fichier, pas)
+        #affichage des resultats
+        for clef in spectre:
+                if len(spectre[clef]) > 0:
+                        print("Les valeurs dans la fenêtre ",clef, ":", spectre[clef])
+                        print("Nombre de données : ",len(spectre[clef]))
+                        print("Minimum = ",spectre[clef][0])
+                        print("Moyenne : ",sum(spectre[clef])/len(spectre[clef]))
+                        print("Maximum = ",spectre[clef][-1],"\n")
+                else:
+                        print("La fenêtre ",clef," est vide")
