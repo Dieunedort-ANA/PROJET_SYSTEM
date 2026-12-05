@@ -39,7 +39,14 @@ for clef in spectre:
         else:
                 print("La fenêtre ",clef," est vide")
 #input des valeurs
-bool=input("Voulez vous choisir un interval précis ? oui/non \n")
-if bool=="oui":
+reponse=input("Voulez vous choisir un intervalle précis ? oui/non \n")
+
+
+while reponse !="oui" and reponse !="non" :
+	print("Votre réponse doit être 'oui' ou 'non' (en miniscule) \n")
+	reponse = input()
+
+if reponse=="oui":
         #appeler la fonction dans recherche_plot.py
         recherche_plot.traitement(longueur, intensite, spectre)
+
