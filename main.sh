@@ -10,8 +10,12 @@ PAS="$2"
 if [ -z "$2" ]; then
 	echo "Le pas n'étant pas renseigné, nous prendrons la valeur par défaut qui est 10"
 	PAS=10 
-fi 
-
+else
+	if [ "$2"==0 ]; then
+        	echo "Le pas ne peut pas prendre 0 comme valeur, nous prendrons la valeur par défaut qui est 10"
+        	PAS=10
+	fi
+fi
 
 
 python3 intensite.py "$1" "$PAS"

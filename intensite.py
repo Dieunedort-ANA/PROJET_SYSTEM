@@ -1,9 +1,6 @@
 import os, sys, recherche_plot
 fichier=sys.argv[1]
-if len(sys.argv)>2:
-        pas=int(sys.argv[2])
-else:
-        pas=10
+pas=int(sys.argv[2])
 #creation des listes
 longueur=[]
 intensite=[]
