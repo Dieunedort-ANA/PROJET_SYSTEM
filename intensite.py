@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
 import os, sys, recherche_plot
 fichier=sys.argv[1]
 pas=int(sys.argv[2])
