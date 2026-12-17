@@ -21,11 +21,6 @@ elif [ "$2" -eq 0 ]; then
 	echo "Le pas ne peut pas être égal à 0, valeur par défaut : 10"
 	PAS=10
 
-#Si $2 est négatif 
-elif [ "$2" -lt 0 ]; then 
-	echo "Le pas dois être un nombre positif"
-	exit 1
-
 #plusieurs paramètres
 elif [ ! -z "$3" ]; then
         echo "Erreur : trop de paramètres. Seuls les deux premiers seront considérés."
