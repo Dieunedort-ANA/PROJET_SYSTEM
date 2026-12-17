@@ -3,7 +3,7 @@ import os, sys,matplotlib.pyplot as mat
 def demander_borne(message):
 	texte = input(message)
 	while not texte.replace(".","", 1).isdigit() :
-		print("Veuillez entrer un nombre positif (exemple : 500 ou 500.50")
+		print("Veuillez entrer un nombre positif (exemple : 500 ou 500.50)")
 		texte = input(message)
 	return float(texte)
 
