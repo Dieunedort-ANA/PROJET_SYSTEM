@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
 import os, sys,matplotlib.pyplot as mat
 
 def demander_borne(message):
@@ -8,17 +11,24 @@ def demander_borne(message):
 	return float(texte)
 
 def traitement(longueur, intensite, spectre):
-	borneInf = demander_borne("Donner la borne inférieur: ")
-	borneSup = demander_borne("Donner la borne supérieur: ")
-	while borneInf >= borneSup :
-		print("La borne inférieur doit être inférieur à la born supérieur.")
-		borneInf = demander_borne("Donner la borne inférieur: ")
-		borneSup = demander_borne("Donner la borne supérieur: ")
+    relance = "oui"
+    while relance == "oui":
+        borneInf = demander_borne("Donner la borne inférieure: ")
+        borneSup = demander_borne("Donner la borne supérieure: ")
+        while borneInf >= borneSup:
+            print("La borne inférieure doit être inférieure à la borne supérieure.")
+            borneInf = demander_borne("Donner la borne inférieure: ")
+            borneSup = demander_borne("Donner la borne supérieure: ")
 
-	mat.plot(longueur, intensite, "navy")
-	mat.xlim(borneInf, borneSup)
-	mat.xlabel("longueur d'onde (nm)")
-	mat.ylabel("intensité")
-	mat.title("Courbe des intensité en fonction des longueurs d'ondes")
-	mat.legend()
-	mat.show()
+        mat.plot(longueur, intensite, "navy", label="Spectre")
+        mat.xlim(borneInf, borneSup)
+        mat.xlabel("longueur d'onde (nm)")
+        mat.ylabel("intensité")
+        mat.title("Courbe des intensités en fonction des longueurs d'onde")
+        mat.legend()
+        mat.show()
+
+        relance = input("Voulez-vous faire d'autres mesures ? (oui ou non) : ")
+        while relance != "oui" and relance != "non":
+            print("Veuillez entrer 'oui' ou 'non' (en minuscules)")
+            relance = input("Voulez-vous faire d'autres mesures ? (oui ou non) : ")
